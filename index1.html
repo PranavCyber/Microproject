@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Rentals</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Basic setup ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #14201c;          /* deep green */
+      color: #f3ede0;               /* warm white */
+      
+    }
+
+    h1, h2, h3 { font-family: 'DM Serif Display', serif; font-weight: 400; }
+    img { width: 100%; display: block; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- Navbar ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      background: #14201c;
+      border-bottom: 1px solid #2c3d37;
+      z-index: 10;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+    .logo { font-family: 'DM Serif Display', serif; font-size: 26px; letter-spacing: 3px; color: #d9b45a; }
+    .nav-right { display: flex; gap: 12px; align-items: center; }
+
+    select, button, input, textarea { font-family: inherit; font-size: 14px; }
+
+    select {
+      background: #1d2e28;
+      color: #f3ede0;
+      border: 1px solid #3a4f47;
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    .btn {
+      background: #d9b45a;
+      color: #14201c;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: #ebc873; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: linear-gradient(rgba(20,32,28,0.75), rgba(20,32,28,0.95)),
+                  url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1600&q=80') center/cover;
+      padding: 110px 0 90px;
+    }
+    .hero h1 { font-size: 54px; line-height: 1.15; max-width: 700px; }
+    .hero p { margin-top: 18px; max-width: 520px; color: #c9c3b4; font-size: 18px; }
+    .hero .btn { margin-top: 28px; padding: 13px 28px; font-size: 15px; }
+
+    /* ---------- Filter buttons ---------- */
+    .section-title { font-size: 36px; margin: 60px 0 20px; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+    .filter-btn {
+      background: transparent;
+      color: #f3ede0;
+      border: 1px solid #3a4f47;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    .filter-btn:hover { border-color: #d9b45a; }
+    .filter-btn.active { background: #d9b45a; color: #14201c; border-color: #d9b45a; font-weight: 700; }
+
+    /* ---------- Cards ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      padding-bottom: 60px;
+    }
+    .card { background: #1d2e28; border-radius: 10px; overflow: hidden; }
+    .card img { height: 210px; object-fit: cover; }
+    .card-body { padding: 18px; }
+    .card-type { font-size: 13px; color: #d9b45a; }
+    .card h3 { font-size: 22px; margin: 4px 0; }
+    .card-place { font-size: 14px; color: #a9b3ad; }
+    .card-desc { font-size: 14px; color: #c9c3b4; margin: 10px 0; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+    .price { font-family: 'DM Serif Display', serif; font-size: 22px; }
+    .price small { font-family: 'DM Sans', sans-serif; font-size: 13px; color: #a9b3ad; }
+    .btn-outline {
+      background: transparent;
+      color: #d9b45a;
+      border: 1px solid #d9b45a;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-outline:hover, .btn-outline.added { background: #d9b45a; color: #14201c; }
+
+    /* ---------- Itinerary panel + contact form ---------- */
+    .panel { background: #1d2e28; border-radius: 10px; padding: 28px; margin-bottom: 60px; }
+    .panel ul { list-style: none; margin: 16px 0; }
+    .panel li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #2c3d37; }
+    .panel li button { background: none; border: none; color: #e07a6b; cursor: pointer; margin-left: 12px; }
+    .total { font-size: 20px; margin-bottom: 20px; }
+
+    form { display: grid; gap: 12px; max-width: 480px; }
+    input, textarea {
+      background: #14201c;
+      color: #f3ede0;
+      border: 1px solid #3a4f47;
+      padding: 10px;
+      border-radius: 6px;
+    }
+    #message { margin-top: 14px; color: #d9b45a; }
+
+    footer { text-align: center; padding: 30px 0; color: #7f8c85; font-size: 14px; border-top: 1px solid #2c3d37; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 36px; }
+      .nav { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="container nav">
+      <div class="logo">Luxury for Rent</div>
+      <div class="nav-right">
+        <select id="currency">
+          <option value="INR">INR (₹)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="USD">USD ($)</option>
+        </select>
+        <a href="#trip" class="btn" style="text-decoration:none;">My Trip (<span id="count">0</span>)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>Private jets, islands, hypercars and villas.</h1>
+      <p>Pick what you want to rent and plan your whole trip in one place.</p>
+      <a href="#listings" class="btn" style="text-decoration:none; display:inline-block;">Browse rentals</a>
+    </div>
+  </section>
+
+  <!-- LISTINGS -->
+  <main class="container" id="listings">
+    <h2 class="section-title">Our collection</h2>
+
+    <div class="filters">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="Private Jet">Private Jets</button>
+      <button class="filter-btn" data-cat="Hypercar">Hypercars</button>
+      <button class="filter-btn" data-cat="Private Island">Private Islands</button>
+      <button class="filter-btn" data-cat="Mega-Mansion">Mega-Mansions</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <!-- MY TRIP -->
+    <div class="panel" id="trip">
+      <h2>My Trip</h2>
+      <ul id="tripList"></ul>
+      <div class="total">Estimated total: <strong id="total">$0</strong></div>
+
+      <h3 style="margin-bottom:12px;">Send an enquiry</h3>
+      <form id="form">
+        <input type="text" id="name" placeholder="Your name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <textarea id="notes" rows="3" placeholder="Any special requests?"></textarea>
+        <button type="submit" class="btn">Send enquiry</button>
+      </form>
+      <p id="message"></p>
+    </div>
+  </main>
+
+  <footer data-blueprint="ZONE 05 // EDITORIAL FOOTER (GLOBAL DESKS • LEGAL • BRAND)" class="bg-obsidian pt-16 pb-24 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div>
+                <span class="font-serif text-2xl tracking-[0.22em] font-semibold text-alabaster">Luxiries</span>
+                <p class="text-xs text-alabaster/50 mt-2 tracking-wider">GERMANY •  LONDON  •  MOROCCO  •  DUBAI  •  NEWYORK  •  THAILAND</p>
+            </div>
+            <div class="text-xs text-alabaster/45 leading-relaxed">
+                 2026 Luxury on rents Private Limited. All charters & estates subject to vetting and availability.
+            </div>
+        </div>
+    </footer>
+
+
+  <script>
+    // ---------- 1. DATA (taken from the original site) ----------
+    // Each rental is an object. "rate" is the price in USD for one "unit".
+    const rentals = [
+      { id: 1,  category: 'Private Jet',    title: 'Gulfstream G650ER',          place: 'Mumbai / Tokyo / New York', rate: 330000, unit: 'flight hour', image: 'https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=800&q=80', desc: 'Ultra-long-range jet with four living zones and high-speed Wi-Fi.' },
+      { id: 2,  category: 'Private Jet',    title: 'Bombardier Global 7500',     place: 'Mumbai / Dubai / Singapore',       rate: 400000, unit: 'flight hour', image: 'https://images.unsplash.com/photo-1583416750470-965b2707b355?auto=format&fit=crop&w=800&q=80', desc: 'Intercontinental jet with a private stateroom and full galley.' },
+      { id: 3,  category: 'Private Jet',    title: 'Dassault Falcon 8X',         place: 'Paris / Mumbai / London',           rate: 350000, unit: 'flight hour', image: 'https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=800&q=80', desc: 'Quiet tri-jet that can land at short Alpine and coastal runways.' },
+      { id: 4,  category: 'Hypercar',       title: 'Pagani Huayra Roadster BC',  place: 'Monaco / Mumbai / Hong Kong',    rate: 1500000, unit: 'day',         image: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=800&q=80', desc: '791 HP twin-turbo V12 with a carbon-titanium body. Only 40 made.' },
+      { id: 5,  category: 'Hypercar',       title: 'Bugatti Chiron Pur Sport',   place: 'Zurich / Miami / Mumbai',    rate: 2500000, unit: 'day',         image: 'https://images.unsplash.com/photo-1566024164372-0281f1133aa6?auto=format&fit=crop&w=800&q=80', desc: '1,500 HP W16 engine tuned for sharp handling and fast acceleration.' },
+      { id: 6,  category: 'Hypercar',       title: 'Koenigsegg Jesko Attack',    place: 'Geneva / Venice / Zurich',     rate: 1700000, unit: 'day',         image: 'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=800&q=80', desc: 'Swedish megacar with 1,600 HP and active aerodynamics.' },
+      { id: 7,  category: 'Private Island', title: 'Motu Tane Atoll',            place: 'Los Vegas, French Polynesia',      rate: 700000, unit: 'night',       image: 'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=800&q=80', desc: 'A 10-acre coral island facing Mount Otemanu, with a private lagoon.' },
+      { id: 8,  category: 'Private Island', title: 'Emerald Cay Sanctuary',      place: 'The Exumas, Bahamas',              rate: 1200000, unit: 'night',       image: 'https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=800&q=80', desc: '35 acres with a private airstrip, marina and tennis court.' },
+      { id: 9,  category: 'Private Island', title: 'Velaa Reserve',              place: 'Noonu Atoll, Maldives',            rate: 1000000, unit: 'night',       image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80', desc: 'Full island buyout with overwater villas and a private submarine.' },
+      { id: 10, category: 'Mega-Mansion',   title: 'Villa Aurora Heritage Estate', place: 'Lake Como, Italy',               rate: 200000, unit: 'night',       image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80', desc: 'Lakeside palazzo with 9 suites, a spa and a private boathouse.' },
+      { id: 11, category: 'Mega-Mansion',   title: 'Palazzo Solare Cliffside',   place: 'Dubai, Mumbai, Italy',     rate: 500000, unit: 'night',       image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80', desc: 'Clifftop home with sea views, a glass infinity pool and a helipad.' },
+      { id: 12, category: 'Mega-Mansion',   title: 'Bel Air Obsidian Crest',     place: 'Mumbai, Los Angeles, USA',        rate: 750000, unit: 'night',       image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80', desc: '38,000 sq ft glass and limestone house with a 12-car garage.' }
+    ];
+
+    // ---------- 2. VARIABLES ----------
+    const rates = { INR: 1, USD: 0.01079, EUR: 0.00995 };       // currency conversion
+    const symbols = {  INR: '₹', EUR: '€', USD: '$' };
+
+    let currency = 'INR';       // selected currency
+    let category = 'all';       // selected filter
+    let trip = [];              // list of rentals the user has added
+
+    // ---------- IMAGE FALLBACK ----------
+    // If an online photo fails to load, draw a simple illustration for that category.
+    // Each scene is a small SVG picture written as a text string.
+    const scenes = {
+      'Private Jet': `
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a52"/><stop offset="1" stop-color="#5f8fae"/></linearGradient></defs>
+        <rect width="800" height="420" fill="url(#g)"/>
+        <ellipse cx="160" cy="110" rx="90" ry="22" fill="#ffffff" opacity="0.25"/>
+        <ellipse cx="640" cy="300" rx="110" ry="24" fill="#ffffff" opacity="0.2"/>
+        <path d="M200 215 L170 140 L215 140 L275 205Z" fill="#cfcabb"/>
+        <path d="M400 225 L320 330 L395 330 L530 235Z" fill="#cfcabb"/>
+        <path d="M180 220 Q200 195 330 195 L600 195 Q690 200 725 220 Q690 242 600 247 L330 247 Q200 247 180 220Z" fill="#f1ede2"/>
+        <circle cx="560" cy="215" r="6" fill="#1d3a52"/><circle cx="520" cy="215" r="6" fill="#1d3a52"/>
+        <circle cx="480" cy="215" r="6" fill="#1d3a52"/><circle cx="440" cy="215" r="6" fill="#1d3a52"/>
+        <rect x="380" y="250" width="70" height="18" rx="9" fill="#9a9686"/>`,
+
+      'Hypercar': `
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1f2b"/><stop offset="1" stop-color="#c76a3a"/></linearGradient></defs>
+        <rect width="800" height="420" fill="url(#g)"/>
+        <circle cx="620" cy="190" r="60" fill="#f3c26b" opacity="0.8"/>
+        <rect y="320" width="800" height="100" fill="#1b1b1f"/>
+        <rect x="0" y="365" width="800" height="6" fill="#d9b45a" opacity="0.6"/>
+        <path d="M130 305 L190 255 Q260 215 380 210 L480 214 Q580 225 635 262 L680 280 Q695 292 688 310 L130 310Z" fill="#c23b3b"/>
+        <path d="M265 255 Q310 228 380 226 L450 228 Q510 236 550 262Z" fill="#14201c"/>
+        <circle cx="260" cy="312" r="38" fill="#101012"/><circle cx="260" cy="312" r="16" fill="#9a9a9a"/>
+        <circle cx="570" cy="312" r="38" fill="#101012"/><circle cx="570" cy="312" r="16" fill="#9a9a9a"/>`,
+
+      'Private Island': `
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4b36b"/><stop offset="0.5" stop-color="#f7d9a0"/><stop offset="0.5" stop-color="#2aa1a1"/><stop offset="1" stop-color="#0f5a64"/></linearGradient></defs>
+        <rect width="800" height="420" fill="url(#g)"/>
+        <circle cx="580" cy="150" r="55" fill="#fff3c9"/>
+        <path d="M230 300 Q400 215 570 300Z" fill="#e6cf9a"/>
+        <path d="M400 265 Q415 205 395 150" stroke="#6b4a2a" stroke-width="9" fill="none"/>
+        <path d="M395 150 Q340 120 290 160 Q350 145 395 165Z" fill="#2e7d4f"/>
+        <path d="M395 150 Q450 115 505 155 Q445 143 395 165Z" fill="#2e7d4f"/>
+        <path d="M395 150 Q370 100 330 95 Q375 120 395 160Z" fill="#3c9a62"/>
+        <path d="M395 150 Q430 100 475 100 Q430 125 395 160Z" fill="#3c9a62"/>
+        <ellipse cx="400" cy="330" rx="260" ry="12" fill="#ffffff" opacity="0.15"/>`,
+
+      'Mega-Mansion': `
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2a4a"/><stop offset="1" stop-color="#d98a5f"/></linearGradient></defs>
+        <rect width="800" height="420" fill="url(#g)"/>
+        <rect y="320" width="800" height="100" fill="#26372f"/>
+        <rect x="230" y="210" width="340" height="110" fill="#eae3d1"/>
+        <rect x="300" y="150" width="200" height="62" fill="#f4eedf"/>
+        <rect x="215" y="200" width="370" height="14" fill="#8d7f63"/>
+        <rect x="285" y="140" width="230" height="12" fill="#8d7f63"/>
+        <rect x="260" y="235" width="40" height="50" fill="#f3c26b"/><rect x="330" y="235" width="40" height="50" fill="#f3c26b"/>
+        <rect x="430" y="235" width="40" height="50" fill="#f3c26b"/><rect x="500" y="235" width="40" height="50" fill="#f3c26b"/>
+        <rect x="340" y="170" width="40" height="32" fill="#f3c26b"/><rect x="420" y="170" width="40" height="32" fill="#f3c26b"/>
+        <rect x="360" y="340" width="260" height="45" rx="8" fill="#3aa6c9" opacity="0.85"/>`
+    };
+
+    function imageFailed(img, category, title) {
+      const scene = scenes[category] || '<rect width="800" height="420" fill="#2c3d37"/>';
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">' + scene + '</svg>';
+      img.onerror = null;   // stop it from looping
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // ---------- 3. HELPER: format a price ----------
+    function formatPrice(usd) {
+      const converted = Math.round(usd * rates[currency]);
+      return symbols[currency] + converted.toLocaleString();
+    }
+
+    // ---------- 4. SHOW THE CARDS ----------
+    function showCards() {
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';   // clear old cards
+
+      rentals.forEach(function (item) {
+        // skip items that don't match the selected filter
+        if (category !== 'all' && item.category !== category) {
+          return;
+        }
+
+        const inTrip = trip.some(function (t) { return t.id === item.id; });
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" onerror="imageFailed(this, '${item.category}', '${item.title.replace(/'/g, '')}')">
+          <div class="card-body">
+            <div class="card-type">${item.category}</div>
+            <h3>${item.title}</h3>
+            <div class="card-place">${item.place}</div>
+            <p class="card-desc">${item.desc}</p>
+            <div class="card-footer">
+              <div class="price">${formatPrice(item.rate)} <small>/ ${item.unit}</small></div>
+              <button class="btn-outline ${inTrip ? 'added' : ''}" onclick="toggleTrip(${item.id})">
+                ${inTrip ? 'Added' : 'Add to trip'}
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // ---------- 5. ADD / REMOVE FROM TRIP ----------
+    function toggleTrip(id) {
+      const index = trip.findIndex(function (t) { return t.id === id; });
+
+      if (index === -1) {
+        const item = rentals.find(function (r) { return r.id === id; });
+        trip.push(item);
+      } else {
+        trip.splice(index, 1);
+      }
+      updateAll();
+    }
+
+    // ---------- 6. SHOW THE TRIP LIST ----------
+    function showTrip() {
+      const list = document.getElementById('tripList');
+      list.innerHTML = '';
+      let total = 0;
+
+      if (trip.length === 0) {
+        list.innerHTML = '<li>Nothing added yet.</li>';
+      }
+
+      trip.forEach(function (item) {
+        total += item.rate;
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span>${item.title} (1 ${item.unit})</span>
+          <span>${formatPrice(item.rate)}
+            <button onclick="toggleTrip(${item.id})">Remove</button>
+          </span>
+        `;
+        list.appendChild(li);
+      });
+
+      document.getElementById('total').textContent = formatPrice(total);
+      document.getElementById('count').textContent = trip.length;
+    }
+
+    // redraw everything that depends on the data
+    function updateAll() {
+      showCards();
+      showTrip();
+    }
+
+    // ---------- 7. EVENTS ----------
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        category = btn.dataset.cat;
+        document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        showCards();
+      });
+    });
+
+    // Currency dropdown
+    document.getElementById('currency').addEventListener('change', function (e) {
+      currency = e.target.value;
+      updateAll();
+    });
+
+    // Contact form
+    document.getElementById('form').addEventListener('submit', function (e) {
+      e.preventDefault();   // stop the page from reloading
+      const name = document.getElementById('name').value;
+      document.getElementById('message').textContent = 'Thank you, ' + name + '! We will reply soon.';
+      this.reset();
+    });
+
+    // ---------- 8. RUN WHEN PAGE LOADS ----------
+    updateAll();
+  </script>
+</body>
+</html>
